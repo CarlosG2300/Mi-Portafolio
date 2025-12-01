@@ -104,7 +104,6 @@
       opacity: 1;
     }
 
-    /* [Todos tus estilos CSS anteriores se mantienen igual] */
     /* Animaciones personalizadas */
     @keyframes fadeIn {
       from { opacity: 0; }
@@ -122,7 +121,7 @@
       }
     }
 
-    /* Nueva animación para la foto - SIEMPRE VISIBLE */
+    /* Animación para la foto - SIEMPRE VISIBLE */
     @keyframes photoEntrance {
       0% {
         opacity: 1;
@@ -146,7 +145,6 @@
       }
     }
 
-    /* Animación para el contenido del hero */
     @keyframes contentEntrance {
       0% {
         opacity: 0;
@@ -162,7 +160,6 @@
       }
     }
 
-    /* Animación para elementos que aparecen escalonados */
     @keyframes staggeredFadeIn {
       0% {
         opacity: 0;
@@ -228,7 +225,7 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
     
-    /* Clase que se añade cuando el elemento es visible */
+    /* Cuando el elemento es visible */
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
@@ -243,7 +240,7 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Estilos para el botón de modo oscuro */
+    /* Botón de modo oscuro */
     .dark-mode-toggle {
       position: fixed;
       top: 2rem;
@@ -431,6 +428,8 @@
     .html5 { color: #E34F26; }
     .css3 { color: #1572B6; }
     .tailwind { color: #06B6D4; }
+    .photoshop { color: #3f72ff; }
+    .php { color: #B0B3D6; }
 
     /* Estilos para la información personal debajo de la foto */
     .personal-info {
@@ -891,7 +890,7 @@
             Ver Proyectos
           </a>
 
-          <a href="https://drive.google.com/file/d/1CZ5X7Aa6mVZy_DatuhJ_T_8q8QIZK4p7/view" id="cvButton" class="px-6 py-3 bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-bold border border-blue-600 dark:border-blue-400 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 flex items-center gap-2">
+          <a href="https://drive.google.com/file/d/1HpYhmHKl_8w8Eo006tjyqbI9rtiKmQi8/view" id="cvButton" class="px-6 py-3 bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-bold border border-blue-600 dark:border-blue-400 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 flex items-center gap-2">
             <i class="fas fa-file-pdf"></i>
             CV
           </a>
@@ -1034,67 +1033,73 @@
 
       <!-- 5. CARRUSEL DE PROYECTOS -->
       <div class="hero-carousel carousel-container">
-        <h3 class="text-4xl font-bold">Mis Proyectos</h3>
+        <h3 class="text-2xl font-bold text-sky-700 dark:text-sky-400 mb-4 text-center text-responsive">Mis Proyectos</h3>
         <div class="glide proyectos-hero">
           <div class="glide__track" data-glide-el="track">
             <ul class="glide__slides">
 
               <!-- Proyecto 1 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300 reveal">
-          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80" alt="Captura de Pantalla Proyecto E-commerce" class="w-full h-48 object-cover">
-          <div class="p-6">
-            <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Plataforma de E-commerce</h3>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-              Una solución completa de comercio electrónico con carrito de compras, pasarela de pago y panel de administración para gestión de inventario.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="text-xs font-medium bg-blue-100 text-blue-800 px-3 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300">React</span>
-              <span class="text-xs font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full dark:bg-green-900 dark:text-green-300">Node.js</span>
-              <span class="text-xs font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full dark:bg-red-900 dark:text-red-300">MongoDB</span>
-            </div>
-            <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
-              Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
-            </a>
-          </div>
-        </div>
+              <li class="glide__slide">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                  <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80" alt="Captura de Pantalla Proyecto E-commerce" class="w-full h-48 object-cover">
+                  <div class="p-6">
+                    <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Plataforma de E-commerce</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                      Una solución completa de comercio electrónico con carrito de compras, pasarela de pago y panel de administración para gestión de inventario.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <span class="text-xs font-medium bg-blue-100 text-blue-800 px-3 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300">React</span>
+                      <span class="text-xs font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full dark:bg-green-900 dark:text-green-300">Node.js</span>
+                      <span class="text-xs font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full dark:bg-red-900 dark:text-red-300">MongoDB</span>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                      Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+              </li>
               
               <!-- Proyecto 2 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300 reveal">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80 " alt="Captura de Pantalla Proyecto CRM" class="w-full h-48 object-cover">
-          <div class="p-6">
-            <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Sistema CRM Empresarial</h3>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-              Panel de control para seguimiento de ventas y clientes potenciales, con gráficos interactivos y reportes exportables.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="text-xs font-medium bg-purple-100 text-purple-800 px-3 py-1 rounded-full dark:bg-purple-900 dark:text-purple-300">Angular</span>
-              <span class="text-xs font-medium bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full dark:bg-yellow-900 dark:text-yellow-300">Python/Django</span>
-              <span class="text-xs font-medium bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full dark:bg-indigo-900 dark:text-indigo-300">PostgreSQL</span>
-            </div>
-            <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
-              Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
-            </a>
-          </div>
-        </div>
+              <li class="glide__slide">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80" alt="Captura de Pantalla Proyecto CRM" class="w-full h-48 object-cover">
+                  <div class="p-6">
+                    <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Sistema CRM Empresarial</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                      Panel de control para seguimiento de ventas y clientes potenciales, con gráficos interactivos y reportes exportables.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <span class="text-xs font-medium bg-purple-100 text-purple-800 px-3 py-1 rounded-full dark:bg-purple-900 dark:text-purple-300">Angular</span>
+                      <span class="text-xs font-medium bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full dark:bg-yellow-900 dark:text-yellow-300">Python/Django</span>
+                      <span class="text-xs font-medium bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full dark:bg-indigo-900 dark:text-indigo-300">PostgreSQL</span>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                      Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+              </li>
               
               <!-- Proyecto 3 -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300 reveal">
-          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80 " alt="Captura de Pantalla Proyecto Productividad" class="w-full h-48 object-cover">
-          <div class="p-6">
-            <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Gestor de Tareas Colaborativo</h3>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-              Una aplicación estilo Kanban para equipos pequeños, con soporte en tiempo real y notificaciones.
-            </p>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span class="text-xs font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full dark:bg-red-900 dark:text-red-300">Vue.js</span>
-              <span class="text-xs font-medium bg-gray-100 text-gray-800 px-3 py-1 rounded-full dark:bg-gray-700 dark:text-gray-100">Firebase</span>
-              <span class="text-xs font-medium bg-teal-100 text-teal-800 px-3 py-1 rounded-full dark:bg-teal-900 dark:text-teal-300">Tailwind CSS</span>
-            </div>
-            <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
-              Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
-            </a>
-          </div>
-        </div>
+              <li class="glide__slide">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                  <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80" alt="Captura de Pantalla Proyecto Productividad" class="w-full h-48 object-cover">
+                  <div class="p-6">
+                    <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Gestor de Tareas Colaborativo</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-4">
+                      Una aplicación estilo Kanban para equipos pequeños, con soporte en tiempo real y notificaciones.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      <span class="text-xs font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full dark:bg-red-900 dark:text-red-300">Vue.js</span>
+                      <span class="text-xs font-medium bg-gray-100 text-gray-800 px-3 py-1 rounded-full dark:bg-gray-700 dark:text-gray-100">Firebase</span>
+                      <span class="text-xs font-medium bg-teal-100 text-teal-800 px-3 py-1 rounded-full dark:bg-teal-900 dark:text-teal-300">Tailwind CSS</span>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
+                      Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+              </li>
             </ul>
           </div>
           
@@ -1119,7 +1124,7 @@
     <br>
       <!-- 6. CARRUSEL DE CERTIFICADOS -->
       <div class="hero-carousel carousel-container">
-        <h3>Mis Certificados</h3>
+        <h3 class="text-2xl font-bold text-sky-700 dark:text-sky-400 mb-4 text-center text-responsive">Mis Certificados</h3>
         <div class="glide certificados-hero">
           <div class="glide__track" data-glide-el="track">
             <ul class="glide__slides">
@@ -1278,7 +1283,7 @@
         <div class="space-y-6">
           
           <!-- Email -->
-          <a href="mailto:carlosantoniograterol@gmail.com" class="flex items-center p-4 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 contact-link">
+          <a href="https://mail.google.com/mail/?view=cm&to=carlosantoniograterol@gmail.com" target="_blank" class="flex items-center p-4 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 contact-link">
             <i class="fas fa-envelope text-blue-600 dark:text-blue-400 text-2xl w-8"></i>
             <span class="ml-4 text-lg font-medium">carlosantoniograterol@gmail.com</span>
           </a>
@@ -1345,9 +1350,7 @@ Simplicidad y la claridad, escribiendo código que sea fácil de entender, mante
             </noscript>
           </a>
           <p class="text-white ">Transformando ideas en realidad a traves de codigo limpio y soluciones innovadoras.</p>
-
-        </ul>
-      </div>
+        </div>
         <div class="mb-3 md:mb-0"><h2 class="text-white uppercase font-semibold mb-3">Navegacion</h2>
           <ul class=" flex flex-col text-center md:text-left gap-4 justify-between">
             <li>
@@ -1527,7 +1530,7 @@ Simplicidad y la claridad, escribiendo código que sea fácil de entender, mante
       if(cvButton){
           cvButton.addEventListener('click', function(e) {
             e.preventDefault();
-            window.open('https://drive.google.com/file/d/1CZ5X7Aa6mVZy_DatuhJ_T_8q8QIZK4p7/view', '_blank');
+            window.open('https://drive.google.com/file/d/1HpYhmHKl_8w8Eo006tjyqbI9rtiKmQi8/view', '_blank');
           });
       }
     });
