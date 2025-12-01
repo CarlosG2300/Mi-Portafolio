@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Portafolio - Developer Full Stack</title>
+  <title>Mi Portafolio - Developer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Añadir Glide.js para los carruseles -->
@@ -16,94 +16,6 @@
     }
   </script>
   <style>
-    /* INTRO ANIMATION STYLES */
-    .intro-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.5s ease;
-    }
-
-    .intro-overlay.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .intro-ball {
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle at 30% 30%, #1e40af, #1e3a8a, #172554);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 60px rgba(30, 64, 175, 0.6), inset 0 0 30px rgba(255,255,255,0.1);
-      animation: ballPulse 1.5s ease-in-out infinite;
-      cursor: default;
-    }
-
-    .intro-ball .hola-text {
-      color: #fff;
-      font-size: 1.5rem;
-      font-weight: 700;
-      opacity: 0;
-      animation: textAppear 0.8s ease-out 0.5s forwards;
-    }
-
-    @keyframes ballPulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(30, 64, 175, 0.6); }
-      50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(30, 64, 175, 0.8); }
-    }
-
-    @keyframes textAppear {
-      0% { opacity: 0; transform: scale(0.5); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .intro-ball.expand {
-      animation: ballExpand 1s ease-in-out forwards;
-    }
-
-    @keyframes ballExpand {
-      0% { 
-        transform: scale(1); 
-        border-radius: 50%;
-      }
-      50% {
-        transform: scale(1.2);
-        border-radius: 50%;
-      }
-      100% { 
-        transform: scale(50); 
-        border-radius: 0%;
-        opacity: 0;
-      }
-    }
-
-    .intro-ball.expand .hola-text {
-      animation: textFade 0.3s ease-out forwards;
-    }
-
-    @keyframes textFade {
-      to { opacity: 0; transform: scale(0.5); }
-    }
-
-    .main-content {
-      opacity: 0;
-      transition: opacity 0.5s ease;
-    }
-
-    .main-content.visible {
-      opacity: 1;
-    }
-
     /* Animaciones personalizadas */
     @keyframes fadeIn {
       from { opacity: 0; }
@@ -820,15 +732,8 @@
 </head>
 <body class="bg-gradient-to-b from-sky-100 to-white text-gray-900 dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800 dark:text-white content-container">
   
-  <!-- INTRO ANIMATION -->
-  <div class="intro-overlay" id="introOverlay">
-    <div class="intro-ball" id="introBall">
-      <span class="hola-text">Hola 👋</span>
-    </div>
-  </div>
-
   <!-- MAIN CONTENT WRAPPER -->
-  <div class="main-content" id="mainContent">
+  <div id="mainContent">
   
   <!-- Botón de modo oscuro -->
   <button id="darkModeToggle" class="dark-mode-toggle">
@@ -890,7 +795,7 @@
             Ver Proyectos
           </a>
 
-          <a href="https://drive.google.com/file/d/1HpYhmHKl_8w8Eo006tjyqbI9rtiKmQi8/view" id="cvButton" class="px-6 py-3 bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-bold border border-blue-600 dark:border-blue-400 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 flex items-center gap-2">
+          <a href="https://drive.google.com/file/d/1gPb8MDqpnccmiaZkogYtkDHGHypKuhM3/view?usp=sharing" id="cvButton" class="px-6 py-3 bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-bold border border-blue-600 dark:border-blue-400 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 flex items-center gap-2">
             <i class="fas fa-file-pdf"></i>
             CV
           </a>
@@ -1394,27 +1299,6 @@ Simplicidad y la claridad, escribiendo código que sea fácil de entender, mante
   
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // INTRO ANIMATION
-      const introOverlay = document.getElementById('introOverlay');
-      const introBall = document.getElementById('introBall');
-      const mainContent = document.getElementById('mainContent');
-      
-      // Después de 2 segundos, expandir la bola
-      setTimeout(() => {
-        introBall.classList.add('expand');
-        
-        // Cuando la bola termine de expandirse, mostrar el contenido
-        setTimeout(() => {
-          introOverlay.classList.add('fade-out');
-          mainContent.classList.add('visible');
-          
-          // Remover el overlay del DOM después de la transición
-          setTimeout(() => {
-            introOverlay.style.display = 'none';
-          }, 500);
-        }, 800);
-      }, 2000);
-      
       // Configuración del Intersection Observer para animaciones
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -1530,7 +1414,7 @@ Simplicidad y la claridad, escribiendo código que sea fácil de entender, mante
       if(cvButton){
           cvButton.addEventListener('click', function(e) {
             e.preventDefault();
-            window.open('https://drive.google.com/file/d/1HpYhmHKl_8w8Eo006tjyqbI9rtiKmQi8/view', '_blank');
+            window.open('https://drive.google.com/file/d/1gPb8MDqpnccmiaZkogYtkDHGHypKuhM3/view?usp=sharing', '_blank');
           });
       }
     });
