@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Portafolio - Developer Full Stack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Añadir Glide.js para los carruseles -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.4.1/dist/css/glide.core.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.4.1/dist/css/glide.theme.min.css">
+  <script>
+    // Configuración de Tailwind para modo oscuro
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+  <style>
+    /* [Todos tus estilos CSS anteriores se mantienen igual] */
+    /* Animaciones personalizadas */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Nueva animación para la foto - SIEMPRE VISIBLE */
+    @keyframes photoEntrance {
+      0% {
+        opacity: 1;
+        transform: translateY(-100px) scale(0.9) rotate(-5deg);
+      }
+      30% {
+        opacity: 1;
+        transform: translateY(20px) scale(1.05) rotate(2deg);
+      }
+      60% {
+        opacity: 1;
+        transform: translateY(-10px) scale(1.02) rotate(-1deg);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(5px) scale(1.01) rotate(0.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    /* Animación para el contenido del hero */
+    @keyframes contentEntrance {
+      0% {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      40% {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Animación para elementos que aparecen escalonados */
+    @keyframes staggeredFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Animación para iconos de tecnologías */
+    @keyframes techBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .animate-fadeIn {
+      animation: fadeIn 1s ease-out;
+    }
+    
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-photo-entrance {
+      animation: photoEntrance 1.8s ease-out forwards;
+      opacity: 1 !important;
+    }
+
+    .animate-content-entrance {
+      animation: contentEntrance 1.5s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+
+    .animate-staggered-1 {
+      animation: staggeredFadeIn 0.8s ease-out 0.8s forwards;
+      opacity: 0;
+    }
+
+    .animate-staggered-2 {
+      animation: staggeredFadeIn 0.8s ease-out 1s forwards;
+      opacity: 0;
+    }
+
+    .animate-staggered-3 {
+      animation: staggeredFadeIn 0.8s ease-out 1.2s forwards;
+      opacity: 0;
+    }
+
+    .animate-tech-bounce {
+      animation: techBounce 2s ease-in-out infinite;
+    }
+    
+    /* Para elementos que se revelarán con scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    /* Clase que se añade cuando el elemento es visible */
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Estilos para el botón de modo oscuro */
+    .dark-mode-toggle {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .dark .dark-mode-toggle {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Ocultar/mostrar iconos según el modo */
+    .dark .moon-icon {
+      display: block;
+    }
+
+    .dark .sun-icon {
+      display: none;
+    }
+
+    .moon-icon {
+      display: none;
+    }
+
+    .sun-icon {
+      display: block;
+    }
+
+    /* Estilos para la foto de perfil */
+    .profile-image {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(14, 165, 233, 0.2);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .dark .profile-image {
+      border: 4px solid rgba(56, 189, 248, 0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-image:hover {
+      transform: scale(1.05);
+      border-color: rgba(14, 165, 233, 0.4);
+    }
+
+    /* Contenedor de la foto - SIEMPRE VISIBLE */
+    .photo-container {
+      position: relative;
+      opacity: 1 !important;
+    }
+
+    /* Estilos para enlaces de contacto */
+    .contact-link {
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      transform: translateX(5px);
+    }
+
+    /* Efecto de brillo en la foto */
+    .profile-glow {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      background: linear-gradient(45deg, #3b82f6, #06b6d4, #10b981);
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0;
+      animation: glowPulse 2s ease-in-out 1.8s forwards;
+      z-index: -1;
+    }
+
+    @keyframes glowPulse {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 0.3;
+        transform: scale(1.1);
+      }
+      100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+    }
+
+    /* Efecto de partículas flotantes */
+    .floating-particle {
+      position: absolute;
+      background: rgba(14, 165, 233, 0.3);
+      border-radius: 50%;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(180deg);
+      }
+    }
+
+    /* Partículas específicas */
+    .particle-1 {
+      width: 8px;
+      height: 8px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .particle-2 {
+      width: 6px;
+      height: 6px;
+      top: 60%;
+      right: 15%;
+      animation-delay: 0.5s;
+    }
+
+    .particle-3 {
+      width: 4px;
+      height: 4px;
+      bottom: 30%;
+      left: 20%;
+      animation-delay: 1s;
+    }
+
+    /* Estilos para iconos de tecnologías */
+    .tech-icon {
+      transition: all 0.3s ease;
+    }
+
+    .tech-icon:hover {
+      transform: scale(1.2);
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+      gap: 1.5rem; /* Aumentado un poco el gap para mejor visualización centrada */
+      margin-top: 2rem;
+      width: 100%;
+      max-width: 600px; /* Limitar ancho para que no se esparzan demasiado */
+      margin-left: auto;
+      margin-right: auto;
+      justify-items: center; /* Centrar items en sus celdas */
+    }
+
+    /* Colores específicos para tecnologías */
+    .python { color: #3776AB; }
+    .javascript { color: #F7DF1E; }
+    .react { color: #61DAFB; }
+    .nodejs { color: #339933; }
+    .fastapi { color: #009688; }
+    .postgresql { color: #336791; }
+    .mongodb { color: #47A248; }
+    .docker { color: #2496ED; }
+    .git { color: #F05032; }
+    .html5 { color: #E34F26; }
+    .css3 { color: #1572B6; }
+    .tailwind { color: #06B6D4; }
+
+    /* Estilos para la información personal debajo de la foto */
+    .personal-info {
+      margin-top: 2rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    .personal-info h1, .who-am-i-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 0.5rem;
+    }
+
+    .dark .personal-info h1, .dark .who-am-i-title {
+      color: #7dd3fc;
+    }
+
+    .personal-info .title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0ea5e9;
+      margin-bottom: 1rem;
+    }
+
+    .dark .personal-info .title {
+      color: #38bdf8;
+    }
+
+    .personal-info .description {
+      font-size: 1.1rem;
+      color: #4b5563;
+      line-height: 1.6;
+      max-width: 600px; /* Un poco más ancho para el diseño centrado */
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .dark .personal-info .description {
+      color: #d1d5db;
+    }
+
+    /* Estilos para los enlaces de contacto */
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap; /* Permitir wrap en pantallas muy pequeñas */
+      gap: 1.5rem;
+      margin-top: 1rem;
+      margin-bottom: 2rem; /* Aumentado el espacio para compensar la barra eliminada */
+    }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(14, 165, 233, 0.1);
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: #0369a1;
+    }
+
+    .dark .contact-link-item {
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+    }
+
+    .contact-link-item:hover {
+      transform: translateY(-2px);
+      background: rgba(14, 165, 233, 0.2);
+    }
+
+    .dark .contact-link-item:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* Estilos para los carruseles en el hero - MUCHO MÁS GRANDES */
+    .hero-carousel {
+      margin: 2rem 0; /* Más margen vertical */
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-carousel h3 {
+      text-align: center;
+      font-size: 1.3rem; /* Un poco más grande para ser título de sección */
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 1rem;
+    }
+
+    .dark .hero-carousel h3 {
+      color: #7dd3fc;
+    }
+
+    .hero-carousel .glide__slide {
+      padding: 0 0.5rem;
+      /* Centrar el contenido del slide */
+      display: flex;
+      justify-content: center; 
+    }
+
+    /* Tarjetas para el hero - TAMAÑO MÁXIMO AUMENTADO */
+    .project-card-hero, .certificate-card-hero {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      max-width: 420px; /* ¡NUEVO ANCHO! */
+      width: 100%;
+      height: 320px; /* ¡NUEVO ALTO! */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dark .project-card-hero, .dark .certificate-card-hero {
+      background: #1f2937;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-card-hero:hover, .certificate-card-hero:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .dark .project-card-hero:hover, .dark .certificate-card-hero:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-image-hero {
+      width: 100%;
+      height: 180px; /* Ajustado para el nuevo alto de 320px */
+      object-fit: cover;
+    }
+
+    .project-content-hero, .certificate-content-hero {
+      padding: 1rem; /* Aumentado el padding */
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-title-hero, .certificate-title-hero {
+      font-size: 1.125rem; /* Aumentado el tamaño de la fuente */
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 0.4rem;
+      line-height: 1.2;
+    }
+
+    .dark .project-title-hero, .dark .certificate-title-hero {
+      color: #7dd3fc;
+    }
+
+    .project-description-hero, .certificate-description-hero {
+      color: #4b5563;
+      font-size: 0.9rem; /* Aumentado el tamaño de la fuente */
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .dark .project-description-hero, .dark .certificate-description-hero {
+      color: #d1d5db;
+    }
+
+    .project-tech-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tech-tag-hero {
+      background: rgba(14, 165, 233, 0.1);
+      color: #0369a1;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem; /* Ajustado el tamaño de la fuente del tag */
+      font-weight: 500;
+    }
+
+    .dark .tech-tag-hero {
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+    }
+
+    .project-link-hero, .certificate-link-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: #0ea5e9;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 0.9rem; /* Aumentado el tamaño de la fuente */
+    }
+
+    .dark .project-link-hero, .dark .certificate-link-hero {
+      color: #38bdf8;
+    }
+
+    .project-link-hero:hover, .certificate-link-hero:hover {
+      color: #0369a1;
+      transform: translateX(2px);
+    }
+
+    .dark .project-link-hero:hover, .dark .certificate-link-hero:hover {
+      color: #7dd3fc;
+    }
+
+    .glide__arrows {
+      position: absolute;
+      top: 50%;
+      width: 110%; /* Un poco más ancho para que las flechas no tapen el contenido */
+      left: -5%; /* Centrar respecto al ancho aumentado */
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .glide__arrow {
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 50%;
+      width: 35px; /* Flechas más grandes */
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      pointer-events: all;
+      font-size: 1rem;
+    }
+
+    .dark .glide__arrow {
+      background: rgba(31, 41, 55, 0.8);
+      color: white;
+    }
+
+    .glide__arrow:hover {
+      background: rgba(14, 165, 233, 0.9);
+      color: white;
+    }
+
+    .glide__bullets {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .glide__bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(14, 165, 233, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .glide__bullet:hover, .glide__bullet--active {
+      background: rgba(14, 165, 233, 0.9);
+    }
+
+    .dark .glide__bullet {
+      background: rgba(56, 189, 248, 0.3);
+    }
+
+    .dark .glide__bullet:hover, .dark .glide__bullet--active {
+      background: rgba(56, 189, 248, 0.9);
+    }
+
+    /* Ajustes para el contenedor de tecnologías */
+    .tech-section {
+      margin-top: 3rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Ajustes para texto que se sale de la pantalla */
+    .text-responsive {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    
+    /* Asegurar que el contenido no se salga del contenedor */
+    .content-container {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    
+    /* Tamaño fijo para carruseles - Aumentado el max-width para 420px * 2 */
+    .carousel-container {
+      width: 100%;
+      max-width: 880px; /* 420px * 2 + 40px de gap/padding */
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+
+    /* NUEVOS ESTILOS PARA RESPONSIVIDAD */
+    
+    /* Ajustes para móviles */
+    @media (max-width: 900px) {
+       /* Reducir el max-width del carrusel para que se vea bien en tablets */
+      .carousel-container {
+        max-width: 600px;
+      }
+
+      .profile-image {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .personal-info h1 {
+        font-size: 1.8rem;
+      }
+      
+      .who-am-i-title {
+        font-size: 1.8rem;
+      }
+      
+      .personal-info .title {
+        font-size: 1.2rem;
+      }
+      
+      /* Enlaces de contacto en columna en móviles */
+      .contact-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+      }
+      
+      .contact-link-item {
+        width: 220px;
+        justify-content: center;
+      }
+      
+      /* Carruseles */
+      .glide__arrows {
+        width: 100%;
+        left: 0;
+        padding: 0 10px;
+      }
+
+      /* Reducir tamaño de tarjeta en móvil para que quepa bien */
+      .project-card-hero, .certificate-card-hero {
+          height: 280px;
+          max-width: 320px;
+      }
+
+      .project-image-hero {
+          height: 140px;
+      }
+      
+      /* Ajustes para el grid de tecnologías */
+      .tech-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columnas en móvil */
+        gap: 1rem;
+      }
+      
+      /* Botón de modo oscuro más pequeño */
+      .dark-mode-toggle {
+        top: 1rem;
+        right: 1rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-100 to-white text-gray-900 dark:bg-gradient-to-b dark:from-gray-900 dark:to-gray-800 dark:text-white content-container">
+  <!-- Botón de modo oscuro -->
+  <button id="darkModeToggle" class="dark-mode-toggle">
+    <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+    <svg class="moon-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+  </button>
+
+  <!-- SECCIÓN PRINCIPAL CENTRADA -->
+  <section class="min-h-screen flex flex-col items-center justify-start px-6 overflow-hidden py-12 gap-8">
+    
+    <!-- 1. FOTO Y DATOS PERSONALES -->
+    <div class="flex flex-col items-center max-w-3xl w-full">
+      <div class="photo-container animate-photo-entrance mb-6">
+        <!-- Partículas flotantes -->
+        <div class="floating-particle particle-1"></div>
+        <div class="floating-particle particle-2"></div>
+        <div class="floating-particle particle-3"></div>
+        
+        <div class="profile-glow"></div>
+        <img 
+          src="Imagenes/YO.jpg" 
+          alt="Carlos Graterol - Desarrollador Full Stack"
+          class="profile-image"
+          id="githubProfileImage"
+        >
+        <!-- Elemento decorativo -->
+        <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-sky-500 dark:bg-sky-400 rounded-full animate-pulse"></div>
+      </div>
+
+      <!-- Información personal -->
+      <div class="personal-info animate-staggered-1 text-responsive">
+        <h1>Carlos Antonio</h1>
+        <h2 class="text-2xl sm:text-3xl font-medium mb-8 animate-content-entrance">
+          <span class="text-sky-1200 dark:text-sky-300">Desarrollador Full Stack</span> | <span class="text-green-500">Ingeniero de Sistemas</span>
+        </h2>
+        </h2>
+        <p class="description">
+          Soy un desarrollador Full Stack extremadamente motivado y 
+          con una profunda pasión por transformar ideas en interfaces web,
+           Apasionado por construir aplicaciones completas 
+          intuitivas y visualmente impactantes.<br>
+          Estoy inmerso en el aprendizaje de nuevas tecnologías y mejores prácticas.
+        </p>
+
+        <div class="flex justify-center items-center gap-4 animate-staggered-3">
+            <a href="#explora-mi-trabajo" onclick="event.preventDefault(); document.querySelector('.hero-carousel.carousel-container')?.scrollIntoView({behavior:'smooth', block:'start'});" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transform hover:scale-105 transition duration-300">
+            Ver Proyectos
+          </a>
+
+          <a href="#" id="cvButton" class="px-6 py-3 bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-bold border border-blue-600 dark:border-blue-400 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 flex items-center gap-2">
+            <i class="fas fa-file-pdf"></i>
+            CV
+          </a>
+
+          <a href="#contacto" class="px-6 py-3 bg-white dark:bg-gray-700 text-blue-600 dark:text-blue-400 font-bold border border-blue-600 dark:border-blue-400 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300">
+            Hablemos
+          </a>
+        </div>
+
+        <!-- 3. NUEVA SECCIÓN: ¿QUIÉN SOY? -->
+        <div class="who-am-i-section animate-staggered-2 mt-10 mb-4">
+            <h2 class="who-am-i-title">¿QUIÉN SOY?</h2>
+            <div class="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-sky-100 dark:border-gray-700 shadow-sm">
+                <p class="text-lgj text-justify text-gray-600 dark:text-gray-300 leading-relaxed">
+                    👋 ¡Hola! Un gusto soy Carlos Antonio Graterol Acacio un 
+                     desarrollador Full Stack con un 
+                    enfoque en la creación de soluciones digitales robustas y 
+                    eficientes. Mi experiencia abarca tanto el frontend, 
+                    utilizando frameworks modernos en creación de paginas web, 
+                    para diseñar interfaces de usuario intuitivas y atractivas, 
+                    como el backend, manejando bases de datos y APIs, para la creación
+                    de aplicaciones que el cliente requiera.
+                </p>
+            </div>
+                    <ul class=" grid gap-8 grid-cols-1 md:grid-cols-3 my-10">
+                    <li class="relative h-full rounded-xl bg-black border border-grisclaro border-opacity
+                    -20 py-5 px-5 bg-opacity-10 [text-wrap:pretty] text-center flex flex-col items-center">
+                    <div class="absolute top-0 flex w-full justify-center">
+                    <div class="left-0 h-[1px] animate-border-width rounded-full bg-gradient-to-r 
+                    from-[rgba(17,17,17,0)] via-white to-[rgba(17,17,17,0)] transition-all duration-1000">
+                    </div></div><div class="flex flex-col items-center space-y-2">
+                    <img src="Imagenes/soy1.png" alt="imagen" 
+                    class="w-20 h-20 p-2 border border-grisclaro border-opacity-40 rounded-full">
+                    <h3 class="text-black dark:text-white uppercase font-semibold text-lg">Apis</h3>
+                    <p class="text-grisclaro2 font-text text-base">Enfocado en comprender los usuarios, 
+                    solucionar problemas y crear prototipos de aplicaciones con los requerimientos del cliente.</p>
+
+                    </div></li><li class="relative h-full rounded-xl bg-black border border-grisclaro 
+                    border-opacity-20 py-5 px-5 bg-opacity-10 [text-wrap:pretty] text-center flex flex-col 
+                    items-center"><div class="absolute top-0 flex w-full justify-center">
+                    <div class="left-0 h-[1px] animate-border-width rounded-full bg-gradient-to-r 
+                    from-[rgba(17,17,17,0)] via-white to-[rgba(17,17,17,0)] transition-all duration-1000">
+                    </div></div><div class="flex flex-col items-center space-y-2">
+                    <img src="Imagenes/soy2.png" alt="imagen" 
+                    class="w-20 h-20 p-2 border border-grisclaro border-opacity-40 rounded-full">
+                    <h3 class="text-black dark:text-white uppercase font-semibold text-lg">FrontEnd Developer</h3>
+                    <p class="text-grisclaro2 font-text text-base">Creación de interfaces de usuarios 
+                    innovadoras con buenas prácticas, diseños responsives y optimizaciones del contenido.</p>
+
+                    </div></li><li class="relative h-full rounded-xl bg-black border border-grisclaro 
+                    border-opacity-20 py-5 px-5 bg-opacity-10 [text-wrap:pretty] text-center flex flex-col 
+                    items-center"><div class="absolute top-0 flex w-full justify-center">
+                    <div class="left-0 h-[1px] animate-border-width rounded-full bg-gradient-to-r 
+                    from-[rgba(17,17,17,0)] via-white to-[rgba(17,17,17,0)] transition-all duration-1000">
+                    </div></div><div class="flex flex-col items-center space-y-2">
+                    <img src="Imagenes/soy3.png" alt="imagen" 
+                    class="w-20 h-20 p-2 border border-grisclaro border-opacity-40 rounded-full">
+                    <h3 class="text-black dark:text-white uppercase font-semibold text-lg">Tecnologias</h3>
+                    <p class="text-grisclaro2 font-text text-base">Stack de herramientas de diseño y 
+                        lenguajes de desarrollo para ofrecer soluciones digitales de alto rendimiento.</p>
+                    </div></li></ul>
+        </div>
+        <style>
+        /* Animacion del boton */
+        .availability-wrapper { position: relative; display: inline-block; }
+        .availability-badge {
+            position: relative;
+            z-index: 2;
+            transition: box-shadow 0.25s ease, transform 0.2s ease;
+        }
+
+        .availability-glow {
+            position: absolute;
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            filter: blur(14px);
+            mix-blend-mode: screen;
+            z-index: 1;
+        }
+
+        /* pocision */
+        .availability-glow.tl { top: -12px; left: -12px; transform: translate3d(-6px,-6px,0) scale(0.95); background: radial-gradient(circle at 30% 30%, rgba(14,165,233,0.95), rgba(3,105,161,0.35) 45%, transparent 70%); }
+        .availability-glow.tr { top: -12px; right: -12px; transform: translate3d(6px,-6px,0) scale(0.95); background: radial-gradient(circle at 70% 30%, rgba(14,165,233,0.9), rgba(3,105,161,0.32) 45%, transparent 70%); }
+        .availability-glow.bl { bottom: -12px; left: -12px; transform: translate3d(-6px,6px,0) scale(0.95); background: radial-gradient(circle at 30% 70%, rgba(14,165,233,0.85), rgba(3,105,161,0.28) 45%, transparent 70%); }
+        .availability-glow.br { bottom: -12px; right: -12px; transform: translate3d(6px,6px,0) scale(0.95); background: radial-gradient(circle at 70% 70%, rgba(14,165,233,0.85), rgba(3,105,161,0.26) 45%, transparent 70%); }
+
+        .availability-wrapper:hover .availability-glow,
+        .availability-wrapper:focus-within .availability-glow {
+            opacity: 1;
+            transform: translate3d(0,0,0) scale(1);
+        }
+
+        .availability-wrapper:hover .availability-badge,
+        .availability-wrapper:focus-within .availability-badge {
+            box-shadow: 0 10px 30px rgba(3,105,161,0.12), inset 0 0 10px rgba(14,165,233,0.06);
+            transform: translateY(-2px);
+        }
+
+        .availability-badge:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(14,165,233,0.12);
+        }
+        </style>
+
+        <div class="availability-wrapper" tabindex="0" aria-label="Disponibilidad: Disponible para trabajar">
+            <span class="availability-glow tl" aria-hidden="true"></span>
+            <span class="availability-glow tr" aria-hidden="true"></span>
+            <span class="availability-glow bl" aria-hidden="true"></span>
+            <span class="availability-glow br" aria-hidden="true"></span>
+
+            <span id="availabilityBadge" role="button" aria-pressed="false"
+                        class="availability-badge inline-flex h-full items-center justify-center rounded-full border px-5 py-1.5 text-sm font-medium transition-colors duration-300
+                                     bg-white text-gray-900 border-gray-200 dark:bg-[linear-gradient(110deg,#07090D,45%,#4D4B4B,55%,#07090D)] dark:text-white dark:border-transparent">
+                Disponible para trabajar
+            </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 4. SECCIÓN "EXPLORA MI TRABAJO" -->
+    <div class="w-full max-w-4xl flex flex-col items-center animate-content-entrance">
+      <h3 class="text-4xl font-bold text-sky-700 dark:text-sky-400 mb-2 text-center text-responsive">
+        Explora Mi Trabajo
+      </h3>
+                  <div class="bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 border border-sky-100 dark:border-gray-700 shadow-sm">
+                <p class="text-lgj text-justify text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Experiencia Tengo, lo que nunca he tenido es una oportunidad de trabajo para demostrala.👋
+                </p>
+            </div>
+            <br>
+            <br>
+      <p class="text-center text-gray-500 dark:text-gray-100 mb-8 max-w-lg">
+        Una selección de mis proyectos más recientes y las certificaciones que respaldan mis conocimientos.
+      </p>
+
+      <!-- 5. CARRUSEL DE PROYECTOS -->
+      <div class="hero-carousel carousel-container">
+        <h3 class="text-4xl font-bold">Mis Proyectos</h3>
+        <div class="glide proyectos-hero">
+          <div class="glide__track" data-glide-el="track">
+            <ul class="glide__slides">
+
+              <!-- Proyecto 1 -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300 reveal">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80" alt="Captura de Pantalla Proyecto E-commerce" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Plataforma de E-commerce</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+              Una solución completa de comercio electrónico con carrito de compras, pasarela de pago y panel de administración para gestión de inventario.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs font-medium bg-blue-100 text-blue-800 px-3 py-1 rounded-full dark:bg-blue-900 dark:text-blue-300">React</span>
+              <span class="text-xs font-medium bg-green-100 text-green-800 px-3 py-1 rounded-full dark:bg-green-900 dark:text-green-300">Node.js</span>
+              <span class="text-xs font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full dark:bg-red-900 dark:text-red-300">MongoDB</span>
+            </div>
+            <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+            </a>
+          </div>
+        </div>
+              
+              <!-- Proyecto 2 -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300 reveal">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80 " alt="Captura de Pantalla Proyecto CRM" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Sistema CRM Empresarial</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+              Panel de control para seguimiento de ventas y clientes potenciales, con gráficos interactivos y reportes exportables.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs font-medium bg-purple-100 text-purple-800 px-3 py-1 rounded-full dark:bg-purple-900 dark:text-purple-300">Angular</span>
+              <span class="text-xs font-medium bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full dark:bg-yellow-900 dark:text-yellow-300">Python/Django</span>
+              <span class="text-xs font-medium bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full dark:bg-indigo-900 dark:text-indigo-300">PostgreSQL</span>
+            </div>
+            <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+            </a>
+          </div>
+        </div>
+              
+              <!-- Proyecto 3 -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300 reveal">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA==&auto=format&fit=crop&w=1170&q=80 " alt="Captura de Pantalla Proyecto Productividad" class="w-full h-48 object-cover">
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400">Gestor de Tareas Colaborativo</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+              Una aplicación estilo Kanban para equipos pequeños, con soporte en tiempo real y notificaciones.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs font-medium bg-red-100 text-red-800 px-3 py-1 rounded-full dark:bg-red-900 dark:text-red-300">Vue.js</span>
+              <span class="text-xs font-medium bg-gray-100 text-gray-800 px-3 py-1 rounded-full dark:bg-gray-700 dark:text-gray-100">Firebase</span>
+              <span class="text-xs font-medium bg-teal-100 text-teal-800 px-3 py-1 rounded-full dark:bg-teal-900 dark:text-teal-300">Tailwind CSS</span>
+            </div>
+            <a href="#" class="inline-flex items-center text-blue-600 dark:text-blue-400 font-medium hover:underline">
+              Ver Demo <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+            </a>
+          </div>
+        </div>
+            </ul>
+          </div>
+          
+          <!-- Controles del carrusel -->
+          <div class="glide__arrows" data-glide-el="controls">
+            <button class="glide__arrow glide__arrow--left" data-glide-dir="<">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="glide__arrow glide__arrow--right" data-glide-dir=">">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          
+          <!-- Indicadores -->
+          <div class="glide__bullets" data-glide-el="controls[nav]">
+            <button class="glide__bullet" data-glide-dir="=0"></button>
+            <button class="glide__bullet" data-glide-dir="=1"></button>
+            <button class="glide__bullet" data-glide-dir="=2"></button>
+          </div>
+        </div>
+      </div>
+    <br>
+      <!-- 6. CARRUSEL DE CERTIFICADOS -->
+      <div class="hero-carousel carousel-container">
+        <h3>Mis Certificados</h3>
+        <div class="glide certificados-hero">
+          <div class="glide__track" data-glide-el="track">
+            <ul class="glide__slides">
+                <!-- Certificado 1 -->
+            <li class="glide__slide">
+              <div class="certificate-card max-w-lg bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl border-l-4 border-blue-500 w-full">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-graduation-cap text-3xl text-blue-500 mr-4"></i>
+                  <div>
+                    <h3 class="text-xl font-bold text-blue-600 dark:text-blue-400">Ingeniería en Sistema</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">2021 - Actualidad</p>
+                  </div>
+                </div>
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  En la Universidad Nacional Experimental 
+                  Politécnica de la Fuerza Armada Nacional (UNEFA). 
+                  Me encuentro curzando la carrera de Ingeneria en Sistema,
+                  me encuentro en 7mo Semestre de la carrera, 
+                  me enfoqué en el desarrollo de software 
+                  y la gestión de proyectos informáticos.
+                </p>
+              </div>
+            </li>
+              
+              <!-- Certificado 2 -->
+            <li class="glide__slide">
+              <div class="certificate-card max-w-lg bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl border-l-4 border-green-500 w-full">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-certificate text-3xl text-green-500 mr-4"></i>
+                  <div>
+                    <h3 class="text-xl font-bold text-green-600 dark:text-green-400">TSU en Informática</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">2021 - 2024</p>
+                  </div>
+                </div>
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  Poseo mi Título de Técnico Superior Universitario en Informática,
+                  Mi proyecto de grado fue un sistema de inventario basado en la 
+                  nube para la gestión de activos de hardware en instituciones 
+                  públicas.
+                </p>
+              </div>
+            </li>
+              
+              <!-- Certificado 3 -->
+            <li class="glide__slide">
+              <div class="certificate-card max-w-lg bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl border-l-4 border-yellow-500 w-full">
+                <div class="flex items-center mb-4">
+                  <i class="fas fa-code text-3xl text-yellow-500 mr-4"></i>
+                  <div>
+                    <h3 class="text-xl font-bold text-yellow-600 dark:text-yellow-400">React Proffesional (Udemy)</h3>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">2024</p>
+                  </div>
+                </div>
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  Curso de 60 horas enfocado en hooks avanzados, Context API, Redux Toolkit y pruebas unitarias con Jest/Enzyme, aplicado al desarrollo de Single Page Applications (SPA) de alto rendimiento.
+                </p>
+              </div>
+            </li>
+            
+          </ul>
+        </div>
+          
+          <!-- Controles del carrusel -->
+          <div class="glide__arrows" data-glide-el="controls">
+            <button class="glide__arrow glide__arrow--left" data-glide-dir="<">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="glide__arrow glide__arrow--right" data-glide-dir=">">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          
+          <!-- Indicadores -->
+          <div class="glide__bullets" data-glide-el="controls[nav]">
+            <button class="glide__bullet" data-glide-dir="=0"></button>
+            <button class="glide__bullet" data-glide-dir="=1"></button>
+            <button class="glide__bullet" data-glide-dir="=2"></button>
+          </div>
+        </div>
+      </div>
+<br>
+      <!-- 7. TECNOLOGÍAS -->
+      <div class="tech-section animate-staggered-3">
+        <h3 class="text-2xl font-bold text-sky-700 dark:text-sky-400 mb-4 text-center text-responsive">
+          Tecnologías que Domino
+        </h3>
+        <div class="tech-grid">
+          <div class="flex flex-col items-center tech-icon python animate-tech-bounce" style="animation-delay: 0s;">
+            <i class="fab fa-python text-3xl mb-1"></i>
+            <span class="text-xs">Python</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon javascript animate-tech-bounce" style="animation-delay: 0.1s;">
+            <i class="fab fa-js-square text-3xl mb-1"></i>
+            <span class="text-xs">JavaScript</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon react animate-tech-bounce" style="animation-delay: 0.2s;">
+            <i class="fab fa-react text-3xl mb-1"></i>
+            <span class="text-xs">React</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon nodejs animate-tech-bounce" style="animation-delay: 0.3s;">
+            <i class="fab fa-node-js text-3xl mb-1"></i>
+            <span class="text-xs">Node.js</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon fastapi">
+            <i class="fas fa-bolt text-3xl mb-1 text-green-500"></i>
+            <span class="text-xs">FastAPI</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon postgresql">
+            <i class="fas fa-database text-3xl mb-1"></i>
+            <span class="text-xs">PostgreSQL</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon mongodb">
+            <i class="fas fa-leaf text-3xl mb-1 text-green-600"></i>
+            <span class="text-xs">MongoDB</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon docker animate-tech-bounce" style="animation-delay: 0.4s;">
+            <i class="fab fa-docker text-3xl mb-1"></i>
+            <span class="text-xs">Docker</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon git">
+            <i class="fab fa-git-alt text-3xl mb-1"></i>
+            <span class="text-xs">Git</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon html5">
+            <i class="fab fa-html5 text-3xl mb-1"></i>
+            <span class="text-xs">HTML5</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon css3">
+            <i class="fab fa-css3-alt text-3xl mb-1"></i>
+            <span class="text-xs">CSS3</span>
+          </div>
+          <div class="flex flex-col items-center tech-icon tailwind">
+            <i class="fab fa-css3-alt text-3xl mb-1 text-cyan-500"></i>
+            <span class="text-xs">Tailwind</span>
+          </div>
+            <div class="flex flex-col items-center tech-icon photoshop animate-tech-bounce" style="animation-delay: 0.5s;">
+                <i class="fas fa-camera-retro text-3xl mb-1"></i>
+                <span class="text-xs">Photoshop</span>
+            </div>
+            <div class="flex flex-col items-center tech-icon php animate-tech-bounce" style="animation-delay: 0.6s;">
+                <i class="fab fa-php text-3xl mb-1"></i>
+                <span class="text-xs">PHP</span>
+            </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+      <!-- Sección CONTACTO -->
+    <section id="contacto" class="py-16 md:py-24 border-t border-gray-200 dark:border-gray-700 reveal">
+      <h2 class="text-4xl font-bold text-center mb-12">Contacto</h2>
+      <p class="text-xl text-center text-gray-600 dark:text-gray-400 mb-12">¿Tienes un proyecto en mente? ¡Hablemos!</p>
+
+      <div class="max-w-xl mx-auto bg-white dark:bg-gray-800 p-8 rounded-xl shadow-2xl reveal">
+        <div class="space-y-6">
+          
+          <!-- Email -->
+          <a href="mailto:carlosantoniograterol@gmail.com" class="flex items-center p-4 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 contact-link">
+            <i class="fas fa-envelope text-blue-600 dark:text-blue-400 text-2xl w-8"></i>
+            <span class="ml-4 text-lg font-medium">carlosantoniograterol@gmail.com</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/carlos-antonio-graterol-acacio-583492372/" target="_blank" class="flex items-center p-4 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 contact-link">
+            <i class="fab fa-linkedin text-blue-700 dark:text-blue-500 text-2xl w-8"></i>
+            <span class="ml-4 text-lg font-medium">LinkedIn/Carlos-Graterol</span>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/CarlosG2300" target="_blank" class="flex items-center p-4 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 contact-link">
+            <i class="fab fa-github text-gray-800 dark:text-white text-2xl w-8"></i>
+            <span class="ml-4 text-lg font-medium">GitHub/CarlosG2300</span>
+          </a>
+
+          <!-- Teléfono (Opcional) -->
+          <a href="tel:+584125133021" class="flex items-center p-4 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 contact-link">
+            <i class="fas fa-phone text-green-600 dark:text-green-400 text-2xl w-8"></i>
+            <span class="ml-4 text-lg font-medium">+58 412 513 3021 (Solo WhatsApp)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  <!-- 8. SOBRE MI (Al final) -->
+  <section class="py-16 px-6 bg-white/70 dark:bg-gray-800/70 backdrop-blur-md reveal">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold text-sky-800 dark:text-sky-400 mb-8 text-responsive">Mi Enfoque de Desarrollo</h2>
+      <div class="grid md:grid-cols-2 gap-8 text-left">
+        <div class="bg-white/50 dark:bg-gray-700/50 rounded-xl p-6">
+          <h3 class="text-xl font-semibold text-sky-700 dark:text-sky-300 mb-4 text-responsive">💡 Filosofía de Trabajo</h3>
+          <p class="text-gray-700 dark:text-gray-300 text-responsive">
+Simplicidad y la claridad, escribiendo código que sea fácil de entender, mantener y escalar. Abrazamos la automatización y las mejores prácticas para garantizar la calidad y la eficiencia. El éxito radica en el aprendizaje constante en un entorno en rápida evolución.
+          </p>
+        </div>
+        <div class="bg-white/50 dark:bg-gray-700/50 rounded-xl p-6">
+          <h3 class="text-xl font-semibold text-sky-700 dark:text-sky-300 mb-4 text-responsive">🚀 Especialidades</h3>
+          <p class="text-gray-700 dark:text-gray-300 text-responsive">
+            Desarrollo full stack con Python y JavaScript, APIs RESTful, aplicaciones escalables como paginas web 
+            y soluciones cloud-ready. Enfocado en crear productos que marquen la diferencia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Creditos (Al final) -->
+  <div class="bg-negrochido backdrop-blur-md bg-opacity-80 rounded-t-3xl border-t border-t-colorboton border-opacity-50">
+    <div class="max-w-screen-xl mx-auto md:w-5/6 lg:w-4/6">
+      <div class="flex flex-col md:flex-row justify-center items-center md:items-start md:justify-between mx-3 md:mx-0 py-10 font-body">
+        <div class="flex flex-col items-center md:items-start md:text-left justify-center mb-5 md:mb-0 text-center md:w-1/3 [text-wrap:balance]">
+          <a href="#" aria-label="Inicio" class="inline-block">
+            <img alt="Logo Carlos Graterol" src="Imagenes/logo sin fondo.png" decoding="async" loading="lazy"
+              width="240" height="240"
+              class="w-48 h-48 md:w-56 md:h-56 mx-auto"
+              style="display:block; margin:0 auto;"
+              srcset="Imagenes/logo sin fondo.png 1x, Imagenes/logo sin fondo.png 2x">
+            <noscript>
+              <img alt="Logo Carlos Graterol" src="Imagenes/logo sin fondo.png"
+                width="240" height="240"
+                class="w-48 h-48 md:w-56 md:h-56 mx-auto"
+                style="display:block; margin:0 auto;">
+            </noscript>
+          </a>
+          <p class="text-white ">Transformando ideas en realidad a traves de codigo limpio y soluciones innovadoras.</p>
+
+        </ul>
+      </div>
+        <div class="mb-3 md:mb-0"><h2 class="text-white uppercase font-semibold mb-3">Navegacion</h2>
+          <ul class=" flex flex-col text-center md:text-left gap-4 justify-between">
+            <li>
+              <a href="#quien-soy"
+                 onclick="event.preventDefault(); document.querySelector('.who-am-i-section')?.scrollIntoView({behavior:'smooth', block:'start'});"
+                 class="py-1 text-white rounded transition-colors duration-300 hover:text-textdestacado">
+                Sobre mi
+              </a>
+            </li>
+            <li>
+              <a href="#explora-mi-trabajo" onclick="event.preventDefault(); document.querySelector('.hero-carousel.carousel-container')?.scrollIntoView({behavior:'smooth', block:'start'});" class="py-1 text-white rounded transition-colors duration-300 hover:text-textdestacado">Explora mi Trabajo</a>
+            </li>
+            <li>
+              <a href="#contacto" class="py-1 text-white rounded transition-colors duration-300 hover:text-textdestacado">Contacto</a>
+            </li>
+          </ul>
+        </div>
+        <div class="flex items-center flex-col mt-3 md:mt-0"><h2 class="text-white uppercase font-semibold mb-3">sobre esta web</h2>
+          <p class="text-white mb-3">Creado con:</p>
+          <ul class="flex gap-3 md:gap-0 md:flex-col mb-3 space-y-1">
+          <div class="flex flex-col items-center tech-icon html5">
+            <i class="fab fa-html5 text-3xl mb-1"></i>
+            <span class="text-xs">HTML5</span>
+          </div>
+              </ul>
+              <p class="text-white ">por <span class="font-semibold text-sm hover:text-colorboton">Carlos Graterol</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  <footer class="py-6 text-center text-gray-600 dark:text-gray-400">
+    © 2025 Carlos Graterol — Portafolio Full Stack
+  </footer>
+  
+  <!-- Scripts para los carruseles -->
+  <script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.4.1/dist/glide.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Configuración del Intersection Observer para animaciones
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            setTimeout(() => {
+              entry.target.classList.add('animate-fadeInUp');
+            }, 50);
+          }
+        });
+      }, { 
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Inicializar carrusel de proyectos
+      // Ajusté el perView para que se vea bien en el centro (2 items en escritorio, 1 en móvil)
+      new Glide('.proyectos-hero', {
+        type: 'carousel',
+        startAt: 0,
+        perView: 2, // Muestro 2 tarjetas en pantalla grande
+        gap: 40, // Aumentado el gap
+        autoplay: 3000,
+        hoverpause: true,
+        animationDuration: 600,
+        breakpoints: {
+          900: { // Ajustado el breakpoint para el nuevo tamaño
+            perView: 1, // Solo 1 en móvil y tablet
+            gap: 20
+          }
+        }
+      }).mount();
+
+      // Inicializar carrusel de certificados
+      new Glide('.certificados-hero', {
+        type: 'carousel',
+        startAt: 0,
+        perView: 2,
+        gap: 40, // Aumentado el gap
+        autoplay: 3500,
+        hoverpause: true,
+        animationDuration: 600,
+        breakpoints: {
+          900: { // Ajustado el breakpoint para el nuevo tamaño
+            perView: 1,
+            gap: 20
+          }
+        }
+      }).mount();
+
+      // Funcionalidad del modo oscuro
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const savedMode = localStorage.getItem('darkMode');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      if (savedMode === 'true' || (!savedMode && systemPrefersDark)) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('darkMode', 'true');
+      } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('darkMode', 'false');
+      }
+
+      darkModeToggle.addEventListener('click', function() {
+        const html = document.documentElement;
+        const isDark = html.classList.contains('dark');
+        
+        if (isDark) {
+          html.classList.remove('dark');
+          localStorage.setItem('darkMode', 'false');
+        } else {
+          html.classList.add('dark');
+          localStorage.setItem('darkMode', 'true');
+        }
+        
+        this.style.transform = 'scale(1.1) rotate(180deg)';
+        setTimeout(() => {
+          this.style.transform = 'scale(1) rotate(0deg)';
+        }, 300);
+      });
+
+      // Animación foto
+      const photoContainer = document.querySelector('.photo-container');
+      photoContainer.addEventListener('click', function() {
+        this.style.animation = 'none';
+        setTimeout(() => {
+          this.style.animation = 'photoEntrance 1.8s ease-out forwards';
+        }, 10);
+      });
+
+      const forcePhotoVisibility = () => {
+        const photo = document.querySelector('.photo-container');
+        if(photo) {
+            photo.style.opacity = '1';
+            photo.style.visibility = 'visible';
+        }
+      };
+      forcePhotoVisibility();
+      setTimeout(forcePhotoVisibility, 500);
+
+      // Animación iconos tech
+      const techIcons = document.querySelectorAll('.tech-icon');
+      techIcons.forEach((icon, index) => {
+        icon.style.animationDelay = `${index * 0.1}s`;
+      });
+
+      // Botón CV
+      const cvButton = document.getElementById('cvButton');
+      if(cvButton){
+          cvButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const fileId = '1e98L_5HtOsz8hn-ZlwvKxt1UYNDiEBqq';
+            const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.target = '_blank';
+            link.download = 'Joseph_Bracho_CV.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          });
+      }
+    });
+  </script>
+</body>
+</html>
